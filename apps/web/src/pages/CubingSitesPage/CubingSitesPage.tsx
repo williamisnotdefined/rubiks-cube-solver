@@ -17,7 +17,9 @@ export function CubingSitesPage() {
         <PageTitle>{t('sites.title')}</PageTitle>
         <PageDescription>{t('sites.description', { count: cubingSites.length })}</PageDescription>
       </PageHeader>
-      <SiteGrid sites={cubingSites} />
+      <div data-page-reveal='true'>
+        <SiteGrid sites={cubingSites} />
+      </div>
     </PageScaffold>
   )
 }

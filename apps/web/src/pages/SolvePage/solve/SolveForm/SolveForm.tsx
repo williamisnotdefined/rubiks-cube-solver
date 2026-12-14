@@ -69,7 +69,7 @@ export function SolveForm({
   return (
     <section
       className='solve-form w-full border-2 border-foreground bg-card p-5 text-card-foreground shadow-[6px_6px_0_var(--foreground)]'
-      data-route-reveal='true'
+      data-page-reveal='true'
       data-testid='solve-form'
     >
       <div className='mb-4 flex items-center justify-between border-b-2 border-foreground pb-2'>

@@ -210,6 +210,7 @@ export function RouteTransitionStage({ children }: RouteTransitionStageProps) {
       <div
         ref={contentRef}
         className='route-transition-page flex min-h-0 flex-1 flex-col overflow-hidden'
+        data-page-reveal-transition={displayedLocation.key}
         data-phase={reduceMotion ? 'idle' : displayedPhase}
         data-testid='route-transition-content'
         inert={!reduceMotion && phase !== 'idle'}
@@ -246,7 +247,10 @@ export function RouteTransitionStage({ children }: RouteTransitionStageProps) {
                   <div
                     className='flex max-w-full select-none flex-col items-center gap-1 px-2 text-center uppercase'
                     style={{
-                      color: chapter.accent === 'yellow' ? '#0a0a0a' : '#f5f5f0',
+                      color:
+                        chapter.accent === 'yellow'
+                          ? 'var(--foreground)'
+                          : 'var(--cube-white)',
                     }}
                   >
                     <span className='route-chapter-label text-[clamp(2.75rem,7vw,7rem)]'>

@@ -16,6 +16,7 @@ export function PageHeader({ children, className, surface = false, ...props }: P
         },
         className,
       )}
+      data-page-reveal='true'
       {...props}
     >
       {children}

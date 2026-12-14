@@ -416,6 +416,10 @@
   animation: route-page-enter 260ms var(--ease-snap) both;
 }
 
+.route-transition-page[data-phase="revealing"] [data-page-reveal] {
+  animation: page-content-reveal 620ms var(--ease-snap) var(--page-reveal-delay, 0ms) both;
+}
+
 .route-transition-curtain {
   display: flex;
   overflow: hidden;
@@ -443,6 +447,8 @@
   letter-spacing: -0.05em;
   line-height: 0.86;
 }
+
+
 
 [data-app-shell="true"]::after {
   position: fixed;
@@ -621,6 +627,18 @@ html.has-custom-cursor * {
 
   to {
     transform: translateY(-105%) scale(0.99);
+  }
+}
+
+@keyframes page-content-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -1373,6 +1391,10 @@ html.has-custom-cursor * {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .route-transition-page[data-phase] [data-page-reveal] {
+    animation: none;
   }
 }
 

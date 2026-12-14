@@ -1,5 +1,6 @@
 import cls from 'classnames'
 import { useRef, type ReactNode } from 'react'
+import { usePageContentReveal } from '@src/motion/usePageContentReveal'
 import { useSmoothScroll } from '@src/motion/useSmoothScroll'
 
 type PageScaffoldProps = {
@@ -14,6 +15,7 @@ export function PageScaffold({
   smoothScroll = false,
 }: PageScaffoldProps) {
   const scrollRef = useRef<HTMLElement>(null)
+  usePageContentReveal(scrollRef)
   useSmoothScroll(scrollRef, smoothScroll)
 
   return (

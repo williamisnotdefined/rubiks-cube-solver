@@ -17,7 +17,9 @@ export function AlgorithmsIndexPage() {
         <PageTitle>{t('algorithms.index.title')}</PageTitle>
         <PageDescription>{t('algorithms.index.description')}</PageDescription>
       </PageHeader>
-      <AlgorithmLinkList ariaLabel={t('algorithms.index.puzzleList')} links={algorithmPuzzles} />
+      <div data-page-reveal='true'>
+        <AlgorithmLinkList ariaLabel={t('algorithms.index.puzzleList')} links={algorithmPuzzles} />
+      </div>
     </PageScaffold>
   )
 }

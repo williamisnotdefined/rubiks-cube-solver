@@ -30,7 +30,11 @@ export function StoresPage() {
         <PageTitle>{t('stores.title')}</PageTitle>
         <PageDescription>{t('stores.description', { count: cubingStores.length })}</PageDescription>
       </PageHeader>
-      <fieldset aria-label={t('stores.filterCountries')} className='flex flex-wrap gap-2'>
+      <fieldset
+        aria-label={t('stores.filterCountries')}
+        className='flex flex-wrap gap-2'
+        data-page-reveal='true'
+      >
         <Button
           aria-label={t('stores.showAllCountries')}
           aria-pressed={countryFilter === null}
@@ -62,7 +66,9 @@ export function StoresPage() {
           )
         })}
       </fieldset>
-      <StoreGrid stores={stores} />
+      <div data-page-reveal='true'>
+        <StoreGrid stores={stores} />
+      </div>
     </PageScaffold>
   )
 }

@@ -34,7 +34,7 @@ export function CubeStage({
   return (
     <section
       className='cube-stage scanlines relative aspect-square w-full max-w-[34rem] overflow-hidden border-2 border-foreground bg-card shadow-[8px_8px_0_var(--foreground)]'
-      data-route-reveal='true'
+      data-page-reveal='true'
       aria-label={t('cube.visualization')}
     >
       {!loadRequested ? (

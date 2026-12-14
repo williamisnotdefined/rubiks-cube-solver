@@ -33,7 +33,7 @@ export function SolveResult({ result, error, solving, localValidationMessage }: 
     <>
       <section
         className='w-full border-2 border-foreground bg-background p-5 shadow-[6px_6px_0_var(--foreground)]'
-        data-route-reveal='true'
+        data-page-reveal='true'
       >
         <div className='mb-3 flex items-center justify-between border-b-2 border-foreground pb-2'>
           <span className='label-mono'>02 / RESULT</span>

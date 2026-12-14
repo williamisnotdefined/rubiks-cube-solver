@@ -13,35 +13,37 @@ export function TimerScramblePanel({ scramble }: TimerScramblePanelProps) {
   const generatedScramble = scramble.generatedScramble
 
   return (
-    <ScrambleViewer
-      actionSlot={<TimerSettingsPanel />}
-      className='min-h-0'
-      canGoPrevious={scramble.canGoPrevious}
-      copied={scramble.copied}
-      eventControl={<TimerEventSelect disabled={scramble.interactionLocked} />}
-      eventLabel={generatedScramble.event.label}
-      scramble={scrambleText({
-        failed: scramble.scrambleLoadFailed,
-        pending: scramble.isScramblePending,
-        scramble: generatedScramble.scramble,
-        t,
-      })}
-      onCopy={
-        scramble.isScramblePending || scramble.scrambleLoadFailed
-          ? undefined
-          : scramble.handleCopyScramble
-      }
-      onNext={
-        scramble.isScramblePending || scramble.interactionLocked
-          ? undefined
-          : scramble.handleNextScramble
-      }
-      onPrevious={
-        scramble.isScramblePending || scramble.scrambleLoadFailed || scramble.interactionLocked
-          ? undefined
-          : scramble.handlePreviousScramble
-      }
-    />
+    <div className='min-h-0' data-page-reveal='true'>
+      <ScrambleViewer
+        actionSlot={<TimerSettingsPanel />}
+        className='min-h-0'
+        canGoPrevious={scramble.canGoPrevious}
+        copied={scramble.copied}
+        eventControl={<TimerEventSelect disabled={scramble.interactionLocked} />}
+        eventLabel={generatedScramble.event.label}
+        scramble={scrambleText({
+          failed: scramble.scrambleLoadFailed,
+          pending: scramble.isScramblePending,
+          scramble: generatedScramble.scramble,
+          t,
+        })}
+        onCopy={
+          scramble.isScramblePending || scramble.scrambleLoadFailed
+            ? undefined
+            : scramble.handleCopyScramble
+        }
+        onNext={
+          scramble.isScramblePending || scramble.interactionLocked
+            ? undefined
+            : scramble.handleNextScramble
+        }
+        onPrevious={
+          scramble.isScramblePending || scramble.scrambleLoadFailed || scramble.interactionLocked
+            ? undefined
+            : scramble.handlePreviousScramble
+        }
+      />
+    </div>
   )
 }
 

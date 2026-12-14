@@ -36,7 +36,9 @@ export function AlgorithmsPuzzlePage() {
           {t('algorithms.index.description')}
         </p>
       </PageHeader>
-      <AlgorithmLinkList ariaLabel={t('algorithms.page.methods')} links={sets} />
+      <div data-page-reveal='true'>
+        <AlgorithmLinkList ariaLabel={t('algorithms.page.methods')} links={sets} />
+      </div>
     </PageScaffold>
   )
 }
