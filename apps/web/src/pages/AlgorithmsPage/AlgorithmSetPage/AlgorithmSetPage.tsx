@@ -79,7 +79,9 @@ function AlgorithmSetPageContent({ methodId, puzzleId }: AlgorithmSetPageContent
         sourceUrl={set.sourceUrl}
         title={set.title}
       />
-      <AlgorithmTable altPrefix={set.title} cases={set.cases} />
+      <div data-page-reveal='true'>
+        <AlgorithmTable altPrefix={set.title} cases={set.cases} />
+      </div>
     </PageScaffold>
   )
 }

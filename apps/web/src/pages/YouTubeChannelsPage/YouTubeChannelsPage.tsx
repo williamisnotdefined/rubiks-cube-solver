@@ -19,7 +19,9 @@ export function YouTubeChannelsPage() {
           {t('channels.description', { count: youtubeChannels.length })}
         </PageDescription>
       </PageHeader>
-      <ChannelGrid channels={youtubeChannels} />
+      <div data-page-reveal='true'>
+        <ChannelGrid channels={youtubeChannels} />
+      </div>
     </PageScaffold>
   )
 }

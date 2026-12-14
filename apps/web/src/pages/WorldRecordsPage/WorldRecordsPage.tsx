@@ -156,7 +156,7 @@ export function WorldRecordsPage() {
         </div>
       </PageHeader>
 
-      <section className='grid gap-3' role='search'>
+      <section className='grid gap-3' data-page-reveal='true' role='search'>
         <div className='grid gap-2 md:grid-cols-[minmax(12rem,1fr)_12rem_12rem_auto] md:items-center'>
           <Field
             className='gap-1'
@@ -235,13 +235,18 @@ export function WorldRecordsPage() {
         </div>
       ) : null}
 
-      <WorldRecordsTable
-        isLoading={recordsQuery.isLoading}
-        records={recordsQuery.data?.data ?? []}
-        onSelectRecord={setSelectedRecord}
-      />
+      <div data-page-reveal='true'>
+        <WorldRecordsTable
+          isLoading={recordsQuery.isLoading}
+          records={recordsQuery.data?.data ?? []}
+          onSelectRecord={setSelectedRecord}
+        />
+      </div>
 
-      <div className='flex flex-col gap-3 text-sm md:flex-row md:items-center md:justify-between'>
+      <div
+        className='flex flex-col gap-3 text-sm md:flex-row md:items-center md:justify-between'
+        data-page-reveal='true'
+      >
         <div className='flex items-center gap-3'>
           <Select
             value={String(query.pageSize)}

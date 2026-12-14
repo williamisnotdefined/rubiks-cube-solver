@@ -22,9 +22,14 @@ export function NotationGuidePage() {
 
   return (
     <PageScaffold contentClassName='max-w-6xl gap-5'>
-      <ChapterBar />
-      <PageTitle>{t('notations.page.title', { puzzle: guide.puzzle })}</PageTitle>
-      <div className='grid min-h-0 gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]'>
+      <header className='grid gap-4' data-page-reveal='true'>
+        <ChapterBar />
+        <PageTitle>{t('notations.page.title', { puzzle: guide.puzzle })}</PageTitle>
+      </header>
+      <div
+        className='grid min-h-0 gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]'
+        data-page-reveal='true'
+      >
         <div className='grid min-w-0 gap-4'>
           {guide.visualization === undefined ? (
             <Card>

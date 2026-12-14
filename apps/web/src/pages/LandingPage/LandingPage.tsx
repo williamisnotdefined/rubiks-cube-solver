@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useLocation } from 'react-router'
 import { useLandingAberration } from '@src/motion/useLandingAberration'
 import { useLandingReveal } from '@src/motion/useLandingReveal'
+import { usePageContentReveal } from '@src/motion/usePageContentReveal'
 import { useSmoothScroll } from '@src/motion/useSmoothScroll'
 import { localeFromPathname } from '@src/seo/routes'
 import { AmbientCube } from './AmbientCube'
@@ -18,6 +19,7 @@ export function LandingPage() {
   const scrollRef = useRef<HTMLElement>(null)
 
   useSmoothScroll(scrollRef)
+  usePageContentReveal(scrollRef)
   useLandingReveal(scrollRef)
   useLandingAberration(scrollRef)
 
@@ -28,8 +30,10 @@ export function LandingPage() {
       ref={scrollRef}
     >
       <div className='landing-page min-w-0'>
-        <LandingNav locale={locale} />
-        <div className='landing-canvas relative'>
+        <div data-page-reveal='true'>
+          <LandingNav locale={locale} />
+        </div>
+        <div className='landing-canvas relative' data-page-reveal='true'>
           <AmbientCube />
           <div className='landing-content relative z-10'>
             <LandingHero key={locale} locale={locale} />
@@ -38,7 +42,9 @@ export function LandingPage() {
             <LandingManifesto />
           </div>
         </div>
-        <LandingFooter locale={locale} />
+        <div data-page-reveal='true'>
+          <LandingFooter locale={locale} />
+        </div>
       </div>
     </main>
   )
